@@ -1,31 +1,29 @@
-// class Solution {
-// public:
-//     vector<int> twoSum(vector<int>& nums, int target) {
-//         for (int i = 0; i < nums.size(); i++) {
-//             for (int j = i + 1; j < nums.size(); j++) {
-//                 if (nums[i] + nums[j] == target) {
-//                     return {i, j};
-//                 }
-//             }
-//         }
-//         return {};
-//     }
-// };
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int, int> mp;
         
-        for (int i = 0; i < nums.size(); i++) {
-            int complement = target - nums[i];
-            
-            if (mp.find(complement) != mp.end()) {
-                return {mp[complement], i};  // Found the pair
+        vector<int> res;
+        int diff=0;
+        for(int i=0;i<=nums.size()-1;i++){
+            diff=target-nums[i];
+            for(int k=nums.size()-1;k>=0;k--){
+                
+                if(nums[k]==diff && i!=k){
+                res.push_back(i);
+                res.push_back(k);
+               
+                break;
+               
+                }}
+                
+            if (!res.empty()) {
+                break;
+   
             }
+           
             
-            mp[nums[i]] = i;  // Store the number and its index
+            
         }
-        
-        return {};  // No solution found
+        return res;
     }
 };
