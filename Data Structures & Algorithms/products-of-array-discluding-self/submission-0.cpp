@@ -1,25 +1,33 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        vector<int> v(nums.size(), 1); // Initialize result vector with 1s.
-        int product = 1;
-        
-        // Compute the product of all elements to the left of each element.
-        for (int i = 0; i < nums.size(); i++) {
-            v[i] *= product; // Accumulate product.
-            product *= nums[i];
+        vector<int> res;
+        int product=1;
+        int product1=1;
+   
+
+        vector<int>prefix;
+        vector<int>suffix;
+        for(int i=0;i<nums.size();i++){
+            if(i!=0){
+            product*=nums[i-1];
+            }
+            prefix.push_back(product);
         }
-        
-        // Reset product for computing product of elements to the right.
-        product = 1;
-        
-        // Compute the product of all elements to the right of each element.
-        for (int i = nums.size() - 1; i >= 0; i--) {
-            v[i] *= product; // Multiply the accumulated product with product to the right.
-            product *= nums[i];
+         for(int j=nums.size()-1;j>=0;j--){
+            if(j!=nums.size()-1){
+                product1*=nums[j+1];
+            }
+            
+            suffix.push_back(product1);
         }
-        
-        return v;
+
+        int j=suffix.size()-1;
+       for( int i=0;i<prefix.size();i++){
+                 res.push_back(prefix[i]*suffix[j]);
+                    j--;
+        }
+       
+    return res;
     }
 };
-
