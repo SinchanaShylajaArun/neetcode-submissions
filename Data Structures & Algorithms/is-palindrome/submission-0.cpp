@@ -1,23 +1,27 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        int i=0;int j= s.length()-1;
-        while(i<j ){
-            while(i<j && !isalnum(s[i])){
-                i++;
-            }
-              while (i < j && !isalnum(s[j])) {
-                j--;
-            }
-              if (tolower(s[i]) != tolower(s[j])) {
-                return false;
-            }
-                 else{
-              i++;
-                j--;
+        // to remove non alpha numeric and then to convert the alphanumeric to lower case
+       
+       string cleaned = "";
+for (char c : s) {
+    if (isalnum(c)) {
+        cleaned += tolower(c);
+    }
+}
+int i=0;int j=cleaned.length()-1;
+        while(i<=j){
+                if(cleaned[i]==cleaned[j]){
+                    i++;
+                    j--;
+                
+                }else{
+                    return false;
                 }
-        }
-        return true;
+       
+
+            }
         
+        return true;
     }
 };
